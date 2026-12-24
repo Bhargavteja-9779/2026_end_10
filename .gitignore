@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+Target_Journal_Submission/code/data/raw/
+Target_Journal_Submission/code/data/cache/
+Target_Journal_Submission/code/.venv/
+*.tmp

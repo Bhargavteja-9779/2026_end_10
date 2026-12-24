@@ -1,0 +1,21 @@
+# Study configuration (fixed before the main experiments; see supplementary/study_plan.md)
+data:
+  start: "2010-01-01"
+  end: "2026-12-12"
+  splits:                       # calendar periods of issue dates
+    long:    ["2010-01-01", "2021-04-30"]   # observations only, no archived forecasts
+    archive: ["2021-05-01", "2023-12-31"]   # paired observations and archived GFS forecasts
+    valid:   ["2024-01-01", "2024-12-31"]   # tuning, early stopping, conformal calibration
+    test:    ["2025-01-01", "2026-12-05"]   # final evaluation only
+  max_lead: 7
+  soil_temp_min: 2.0            # deg C; frozen or near-frozen soil excluded (dielectric probes unreliable)
+qc:
+  sm_min: 0.005
+  sm_max: 0.65
+  spike: 0.05
+  flat_days: 20
+  step: 0.15
+  t_min: -50
+  t_max: 55
+  p_max: 500
+  min_days: {archive: 365, valid: 120, test: 200}
